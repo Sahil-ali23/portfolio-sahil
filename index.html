@@ -51,6 +51,8 @@ const skillGroups = [
   { label: "Problem Solving", items: ["Data Structures", "Algorithms"] },
 ];
 
+const livingMantrasStack = ["Python", "Django", "HTML", "CSS", "JavaScript", "MySQL", "SQLite"];
+
 const pipeline = [
   "Security Logs", "ML / DL Detection", "GenAI Analysis",
   "CTI Correlation", "Risk Classification", "Response Recommendation",
@@ -80,10 +82,11 @@ function App() {
       <header className="sticky top-0 z-10 backdrop-blur bg-ink/80 border-b border-line">
         <div className="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
           <span className="font-mono text-sm text-amber">sahil@dev</span>
-          <nav className="flex gap-6">
+          <nav className="flex gap-5 md:gap-6">
             <NavDot href="#about" label="About" />
             <NavDot href="#skills" label="Skills" />
-            <NavDot href="#project" label="Project" />
+            <NavDot href="#project" label="Projects" />
+            <NavDot href="#research" label="Research" />
             <NavDot href="#contact" label="Contact" />
           </nav>
         </div>
@@ -151,8 +154,53 @@ function App() {
         </div>
       </Section>
 
-      {/* PROJECT */}
-      <Section id="project" eyebrow="03 — Current Research" title="Generative AI for Next-Gen Cybersecurity">
+      {/* FEATURED PROJECT: LIVING MANTRAS */}
+      <Section id="project" eyebrow="03 — Featured Project" title="Living Mantras">
+        <div className="border border-line rounded-lg p-6 bg-surface glow">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span className="font-mono text-xs text-teal">Full-Stack Web Application · Training Project</span>
+            <span className="font-mono text-xs text-mut">23 Jan 2024 – 10 May 2024</span>
+          </div>
+
+          <p className="text-mut leading-relaxed mb-5">
+            Independently developed a complete full-stack web application as the
+            final project during my Python Full Stack Web Development Training at{" "}
+            <span className="text-fg">Precursor Info Solutions Pvt. Ltd.</span>{" "}
+            The platform streamlines clinic workflows with dedicated modules for
+            patient registration and appointment scheduling.
+          </p>
+
+          <div className="grid sm:grid-cols-2 gap-4 mb-6">
+            <div>
+              <p className="font-mono text-xs text-amber mb-2">Key contributions</p>
+              <ul className="text-mut text-sm space-y-1.5 list-disc list-inside">
+                <li>Designed and implemented patient registration modules</li>
+                <li>Built end-to-end appointment scheduling workflows</li>
+                <li>Integrated backend logic with relational databases</li>
+                <li>Developed a responsive UI for smooth cross-device use</li>
+              </ul>
+            </div>
+            <div>
+              <p className="font-mono text-xs text-amber mb-2">Recognition</p>
+              <ul className="text-mut text-sm space-y-1.5 list-disc list-inside">
+                <li>Delivered independently as the final training project</li>
+                <li>Recognized for sincerity, hard work, and a result-oriented approach during the internship tenure</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {livingMantrasStack.map((tech) => (
+              <span key={tech} className="text-xs font-mono text-fg bg-ink border border-line rounded px-2.5 py-1">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* RESEARCH PROJECT */}
+      <Section id="research" eyebrow="04 — Current Research" title="Generative AI for Next-Gen Cybersecurity">
         <p className="text-mut leading-relaxed mb-6">
           My MCA dissertation project proposes a framework that pairs
           conventional machine learning threat detection with a generative
@@ -205,7 +253,7 @@ function App() {
       </Section>
 
       {/* CONTACT */}
-      <Section id="contact" eyebrow="04 — Reach out" title="Let's connect">
+      <Section id="contact" eyebrow="05 — Reach out" title="Let's connect">
         <p className="text-mut leading-relaxed mb-8">
           I'm looking for opportunities as a Software Developer or Full Stack
           Developer — happy to talk about roles, internships, or just trade
